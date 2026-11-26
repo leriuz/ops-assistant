@@ -1,0 +1,122 @@
+[
+  {
+    "id": "INC-1001",
+    "created": "2026-09-02T08:14:00Z",
+    "service": "vpn-gateway",
+    "priority": "high",
+    "status": "resolved",
+    "title": "VPN connections drop after 60 minutes",
+    "description": "Multiple remote users report that VPN sessions disconnect exactly after one hour and must re-authenticate.",
+    "resolution": "Session lifetime on the gateway had been reset to 3600s by a firmware update. Restored to 28800s and documented in the post-update checklist."
+  },
+  {
+    "id": "INC-1002",
+    "created": "2026-09-05T13:40:00Z",
+    "service": "mail-relay",
+    "priority": "medium",
+    "status": "resolved",
+    "title": "Outbound mail delayed by up to 30 minutes",
+    "description": "Users notice that external recipients receive mail with significant delay. Queue on mail relay is growing.",
+    "resolution": "Relay disk was 95% full due to unrotated logs. Enabled logrotate, cleared old logs, queue drained within 10 minutes."
+  },
+  {
+    "id": "INC-1003",
+    "created": "2026-09-11T07:02:00Z",
+    "service": "sso",
+    "priority": "critical",
+    "status": "resolved",
+    "title": "Single sign-on login fails for all users",
+    "description": "Login page returns 'invalid signature' for every application using SSO.",
+    "resolution": "Signing certificate expired overnight. Rotated certificate, updated metadata in all relying applications. Added expiry monitoring 30 days ahead."
+  },
+  {
+    "id": "INC-1004",
+    "created": "2026-09-18T10:25:00Z",
+    "service": "print-server",
+    "priority": "low",
+    "status": "resolved",
+    "title": "Print jobs stuck in queue on floor 3",
+    "description": "Jobs sent to printer PRN-3A stay in 'spooling' state indefinitely.",
+    "resolution": "Spooler service hung. Restarted spooler, removed corrupt job. Recurring issue, see INC-1011."
+  },
+  {
+    "id": "INC-1005",
+    "created": "2026-09-23T16:50:00Z",
+    "service": "backup-job",
+    "priority": "high",
+    "status": "resolved",
+    "title": "Nightly backup of file server failed three nights in a row",
+    "description": "Backup report shows status 'failed' with error 'snapshot timeout' for fs-01.",
+    "resolution": "Snapshot timeout too low after data growth. Increased timeout from 30 to 90 minutes, ran manual backup, verified restore of sample files."
+  },
+  {
+    "id": "INC-1006",
+    "created": "2026-10-01T09:12:00Z",
+    "service": "hr-portal",
+    "priority": "medium",
+    "status": "resolved",
+    "title": "HR portal returns HTTP 502 intermittently",
+    "description": "Around 1 in 10 page loads of the HR portal fail with 502 Bad Gateway, mostly in the morning.",
+    "resolution": "Application pool recycled under load because of a memory limit. Raised limit and added a second instance behind the load balancer."
+  },
+  {
+    "id": "INC-1007",
+    "created": "2026-10-07T11:33:00Z",
+    "service": "vpn-gateway",
+    "priority": "medium",
+    "status": "resolved",
+    "title": "New employees cannot connect to VPN",
+    "description": "Accounts created this week get 'user not authorized' on VPN login.",
+    "resolution": "Onboarding script no longer added users to the VPN access group. Fixed script, added missing users manually."
+  },
+  {
+    "id": "INC-1008",
+    "created": "2026-10-14T14:05:00Z",
+    "service": "wiki",
+    "priority": "low",
+    "status": "resolved",
+    "title": "Wiki search returns no results",
+    "description": "Full-text search in the internal wiki returns empty results for any query.",
+    "resolution": "Search index corrupted after an unclean shutdown. Rebuilt index (about 20 minutes)."
+  },
+  {
+    "id": "INC-1009",
+    "created": "2026-10-20T06:45:00Z",
+    "service": "mail-relay",
+    "priority": "high",
+    "status": "resolved",
+    "title": "External mail rejected as spam",
+    "description": "Several partners report our mails bouncing with 'SPF fail'.",
+    "resolution": "New relay IP was missing from the SPF record. Updated DNS TXT record, verified with external SPF checker."
+  },
+  {
+    "id": "INC-1010",
+    "created": "2026-11-03T08:20:00Z",
+    "service": "sso",
+    "priority": "medium",
+    "status": "open",
+    "title": "MFA push notifications arrive late",
+    "description": "Users report MFA push prompts arriving 1-2 minutes after login attempt, causing timeouts.",
+    "resolution": null
+  },
+  {
+    "id": "INC-1011",
+    "created": "2026-11-10T10:00:00Z",
+    "service": "print-server",
+    "priority": "medium",
+    "status": "in_progress",
+    "title": "Print spooler hangs repeatedly",
+    "description": "Spooler on print server hangs every few days, similar to INC-1004. Users on several floors affected.",
+    "resolution": null
+  },
+  {
+    "id": "INC-1012",
+    "created": "2026-11-18T15:30:00Z",
+    "service": "backup-job",
+    "priority": "low",
+    "status": "open",
+    "title": "Backup report email not sent",
+    "description": "Backups succeed, but the daily summary email to the ops team is missing since Monday.",
+    "resolution": null
+  }
+]

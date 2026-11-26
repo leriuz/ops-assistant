@@ -1,0 +1,24 @@
+[project]
+name = "ops-assistant"
+version = "0.1.0"
+description = "AI assistant for IT operations: RAG over runbooks and tickets, tool use with guardrails."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
