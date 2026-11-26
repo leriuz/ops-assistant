@@ -11,3 +11,5 @@ MAX_TURNS = 5  # hard cap on agent loop iterations per request
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 TICKETS_FILE = DATA_DIR / "tickets.json"
+STATUS_FILE = DATA_DIR / "service_status.json"  # stands in for a status API
+DRAFTS_FILE = DATA_DIR / "drafts.json"  # written by draft_ticket, not committed

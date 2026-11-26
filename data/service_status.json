@@ -1,0 +1,17 @@
+{
+  "vpn-gateway": {"status": "operational", "since": "2026-11-20T07:00:00Z", "note": null},
+  "mail-relay": {"status": "operational", "since": "2026-11-12T09:30:00Z", "note": null},
+  "sso": {
+    "status": "degraded",
+    "since": "2026-11-26T06:40:00Z",
+    "note": "MFA push notifications delayed, see INC-1010"
+  },
+  "print-server": {
+    "status": "degraded",
+    "since": "2026-11-25T14:10:00Z",
+    "note": "Spooler restarted twice today, see INC-1011"
+  },
+  "backup-job": {"status": "operational", "since": "2026-11-24T02:00:00Z", "note": null},
+  "hr-portal": {"status": "maintenance", "since": "2026-11-26T18:00:00Z", "note": "Planned patching until 20:00 UTC"},
+  "wiki": {"status": "operational", "since": "2026-10-14T15:00:00Z", "note": null}
+}
